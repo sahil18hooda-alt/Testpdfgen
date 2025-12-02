@@ -294,9 +294,12 @@
                     throw new Error('Failed to generate PDF');
                 }
 
-                const data = await response.json();
+                // Handle binary response (Blob)
+                const blob = await response.blob();
+                const url = window.URL.createObjectURL(blob);
 
-                downloadLink.href = data.download_url;
+                downloadLink.href = url;
+                downloadLink.download = "generated_pdf.pdf"; // Set default filename
                 result.style.display = 'block';
 
             } catch (error) {

@@ -1,23 +1,17 @@
-import os
+import io
 from reportlab.lib.pagesizes import letter
 from reportlab.pdfgen import canvas
 from reportlab.lib.utils import simpleSplit
 from reportlab.lib.colors import grey
 
-def create_pdf(text: str, filename: str) -> str:
+def create_pdf(text: str) -> io.BytesIO:
     """
     Generates a PDF with the given text, a watermark, and page numbers.
-    Saves it to the static directory.
-    Returns the relative path to the file.
+    Returns the PDF as a BytesIO buffer.
     """
     
-    # Ensure static directory exists
-    static_dir = "static"
-    if not os.path.exists(static_dir):
-        os.makedirs(static_dir)
-        
-    filepath = os.path.join(static_dir, filename)
-    c = canvas.Canvas(filepath, pagesize=letter)
+    buffer = io.BytesIO()
+    c = canvas.Canvas(buffer, pagesize=letter)
     width, height = letter
     
     # Text settings
@@ -66,4 +60,5 @@ def create_pdf(text: str, filename: str) -> str:
         y_position -= (font_size + 2) # Line spacing
         
     c.save()
-    return filepath
+    buffer.seek(0)
+    return buffer
